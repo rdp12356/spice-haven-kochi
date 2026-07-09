@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-luxuryGold: #D4AF37;
+  --color-deepBlack: #0a0a0a;
+  --color-darkGray: #1a1a1a;
+
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-deepBlack text-gray-300 font-inter antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-darkGray/60 backdrop-blur-md border border-white/10;
+  }
+  .glass-card {
+    @apply bg-darkGray/40 backdrop-blur-lg border border-luxuryGold/20 rounded-2xl shadow-xl shadow-black/50;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-luxuryGold to-yellow-200;
+  }
+}
